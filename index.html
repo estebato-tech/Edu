@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secretaría de Estudiantes · Facultad de Educación UCM</title>
 <meta name="description" content="Horarios, contacto, teléfonos y cómo llegar a la Secretaría de Estudiantes de la Facultad de Educación (UCM).">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a1c2e'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M32 22v10l7 5' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -58,6 +59,8 @@ header.hero{background:var(--brand);color:var(--brand-ink);padding:3rem 0 5.5rem
 .aviso.alterado{background:var(--warn-soft);border-color:transparent}
 .aviso.alterado .ic,.aviso.alterado b{color:var(--warn)}
 .aviso.alterado span{color:#5c4000}
+.aviso.especial{background:var(--brand-soft);border-color:transparent}
+.aviso.especial .ic,.aviso.especial b{color:var(--brand)}
 /* Layout */
 main{padding:.75rem 0 .75rem;display:grid;gap:.7rem;grid-template-columns:repeat(12,1fr)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;grid-column:span 12;box-shadow:0 1px 2px rgba(20,24,40,.06),0 14px 32px -18px rgba(20,24,40,.35)}
@@ -139,6 +142,7 @@ footer{border-top:1px solid var(--line);padding:.5rem 0 .7rem;color:var(--muted)
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 </svg>
 
 <h1 class="sr">Secretaría de Estudiantes · Facultad de Educación UCM</h1>
@@ -232,14 +236,29 @@ footer{border-top:1px solid var(--line);padding:.5rem 0 .7rem;color:var(--muted)
 
 <script>
 (function(){
-  // Excepciones al calendario (clave AAAA-MM-DD, hora local)
-  var EXC = {
-    '2026-11-02': {tipo:'cerrado'},
-    '2026-11-04': {tipo:'alterado'},
-    '2026-11-05': {tipo:'alterado'}
-  };
   var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var M = 60, DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function key(d){ var m=d.getMonth()+1, day=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day; }
+  function fecha(k){ var p=k.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+
+  // ============================================================
+  // EXCEPCIONES AL CALENDARIO (fechas AAAA-MM-DD, hora local)
+  //   {tipo:'cerrado'}                      -> no se abre
+  //   {tipo:'alterado'}                     -> huelga: atención no garantizada
+  //   {tipo:'especial', franjas:[[ini,fin]]} -> horario distinto (minutos desde medianoche)
+  // rango(desde, hasta, datos) aplica la misma excepción a varios días seguidos.
+  // ============================================================
+  var EXC = {};
+  function rango(desde, hasta, datos){
+    for (var d=fecha(desde), f=fecha(hasta); d<=f; d.setDate(d.getDate()+1)) EXC[key(d)] = datos;
+  }
+  // Semana del 14 al 18 de diciembre: solo mañanas, de 10:00 a 13:00
+  rango('2026-12-14', '2026-12-18', {tipo:'especial', franjas:[[10*M, 13*M]]});
+  // Jueves 17 de diciembre: hasta las 12:15
+  EXC['2026-12-17'] = {tipo:'especial', franjas:[[10*M, 12*M+15]]};
+  // Vacaciones de Navidad: cerrado del 19 de diciembre al 7 de enero (reapertura el 8)
+  rango('2026-12-19', '2027-01-07', {tipo:'cerrado'});
+
   function season(d){
     var m = d.getMonth()+1, day = d.getDate();
     if (m===8) return 'cerrado';
@@ -247,19 +266,37 @@ footer{border-top:1px solid var(--line);padding:.5rem 0 .7rem;color:var(--muted)
     if (m>=6 && m<=9) return 'verano';
     return 'ordinario';
   }
+  function exc(d){ return EXC[key(d)] || null; }
   // franjas [inicio, fin] en minutos desde medianoche
   function slots(d){
-    var w = d.getDay(), s = season(d), out = [];
-    if (w===0 || w===6 || s==='cerrado') return out;
-    if (exc(d) && exc(d).tipo==='cerrado') return out;
+    var w = d.getDay(), s = season(d), out = [], e = exc(d);
+    if (w===0 || w===6) return out;
+    if (e && e.tipo==='cerrado') return out;
+    if (e && e.tipo==='especial') return e.franjas.map(function(r){ return r.slice(); });
+    if (s==='cerrado') return out;
     if (s==='ordinario'){ out.push([10*M,14*M]); if (w<=3) out.push([15.5*M,17*M]); }
     else { out.push([10*M,13*M]); if (s==='septiembre' && (w===1||w===3)) out.push([15.5*M,17*M]); }
     return out;
   }
-  function key(d){ var m=d.getMonth()+1, day=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day; }
-  function exc(d){ return EXC[key(d)] || null; }
   function larga(d){ return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
   function hh(min){ var h=Math.floor(min/60), m=Math.round(min%60); return h+':'+(m<10?'0':'')+m; }
+  function franjasTxt(f){ return f.map(function(r){ return hh(r[0]) + ' a ' + hh(r[1]); }).join(' y de '); }
+  function periodo(ini, fin){
+    if (ini.getTime()===fin.getTime()) return larga(ini);
+    var dias = Math.round((fin-ini)/864e5);
+    if (dias===1 && ini.getMonth()===fin.getMonth()) return DIAS[ini.getDay()] + ' ' + ini.getDate() + ' y ' + larga(fin);
+    if (ini.getMonth()===fin.getMonth()) return 'del ' + DIAS[ini.getDay()] + ' ' + ini.getDate() + ' al ' + larga(fin);
+    return 'del ' + larga(ini) + ' al ' + larga(fin);
+  }
+  function conArt(t){ return t.indexOf('del ')===0 ? t : 'el ' + t; }
+  function primerDiaAbierto(desde){
+    for (var i=1;i<=90;i++){
+      var d = new Date(desde); d.setDate(d.getDate()+i);
+      var sl = slots(d);
+      if (sl.length) return {d:d, sl:sl};
+    }
+    return null;
+  }
 
   var now = new Date(), cur = now.getHours()*M + now.getMinutes();
   var s = season(now);
@@ -279,54 +316,69 @@ footer{border-top:1px solid var(--line);padding:.5rem 0 .7rem;color:var(--muted)
     }
   }
 
+  // Avisos: agrupa días consecutivos con la misma excepción
   var avisos = document.getElementById('avisos'), hoy0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var ks = Object.keys(EXC).sort(), grupos = [];
-  ks.forEach(function(k){
-    var p = k.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]);
+  var grupos = [];
+  Object.keys(EXC).sort().forEach(function(k){
+    var d = fecha(k);
     if (d < hoy0) return;
     var t = EXC[k].tipo, g = grupos[grupos.length-1];
-    if (g && g.tipo===t && Math.round((d-g.fin)/864e5)===1) { g.fin = d; } else { grupos.push({tipo:t, ini:d, fin:d}); }
+    if (g && g.tipo===t && Math.round((d-g.fin)/864e5)===1) { g.fin = d; g.dias.push({d:d, e:EXC[k]}); }
+    else grupos.push({tipo:t, ini:d, fin:d, dias:[{d:d, e:EXC[k]}]});
   });
   grupos.forEach(function(g){
-    var fecha = g.ini.getTime()===g.fin.getTime() ? larga(g.ini) : DIAS[g.ini.getDay()] + ' ' + g.ini.getDate() + ' y ' + DIAS[g.fin.getDay()] + ' ' + g.fin.getDate() + ' de ' + MESES[g.fin.getMonth()];
-    var el = document.createElement('div');
+    var el = document.createElement('div'), titulo, texto, icono = 'i-alert';
     if (g.tipo==='cerrado'){
       el.className = 'aviso cerrado';
-      el.innerHTML = '<svg class="ic"><use href="#i-alert"/></svg><div><b></b><span>La Secretaría permanece cerrada.</span></div>';
-      el.querySelector('b').textContent = 'Cerrado: ' + fecha;
+      titulo = 'Cerrado ' + conArt(periodo(g.ini, g.fin));
+      var re = primerDiaAbierto(g.fin);
+      texto = 'La Secretaría permanece cerrada.' + (re ? ' Volvemos a abrir el ' + larga(re.d) + ' a las ' + hh(re.sl[0][0]) + '.' : '');
+      icono = 'i-cal';
+    } else if (g.tipo==='especial'){
+      el.className = 'aviso especial';
+      titulo = 'Horario especial ' + conArt(periodo(g.ini, g.fin));
+      // horario más repetido del periodo y días que se salen de él
+      var cuenta = {}, base = null, max = 0;
+      g.dias.forEach(function(x){ var c = JSON.stringify(x.e.franjas); cuenta[c] = (cuenta[c]||0)+1; var fin=function(f){ return f[f.length-1][1]; }; if (cuenta[c]>max || (cuenta[c]===max && fin(x.e.franjas)>fin(base))){ max=cuenta[c]; base=x.e.franjas; } });
+      var difs = g.dias.filter(function(x){ return JSON.stringify(x.e.franjas)!==JSON.stringify(base); }).map(function(x){
+        var f = x.e.franjas, dia = 'el ' + DIAS[x.d.getDay()] + ' ' + x.d.getDate();
+        if (f.length===1 && base.length===1 && f[0][0]===base[0][0]) return dia + ', solo hasta las ' + hh(f[0][1]);
+        return dia + ', de ' + franjasTxt(f);
+      });
+      texto = 'Atendemos de ' + franjasTxt(base) + (difs.length ? ' (' + difs.join('; ') + ')' : '') + '.';
+      var soloMan = g.dias.every(function(x){ return x.e.franjas.every(function(r){ return r[1] <= 14*M; }); });
+      if (soloMan) texto += ' Sin atención por la tarde.';
+      icono = 'i-clock';
     } else {
       el.className = 'aviso alterado';
-      el.innerHTML = '<svg class="ic"><use href="#i-alert"/></svg><div><b></b><span>Por la convocatoria de huelga, el servicio podría no prestarse con normalidad.</span></div>';
-      el.querySelector('b').textContent = 'Atención no garantizada: ' + fecha;
+      titulo = 'Atención no garantizada: ' + periodo(g.ini, g.fin);
+      texto = 'Por la convocatoria de huelga, el servicio podría no prestarse con normalidad.';
     }
+    el.innerHTML = '<svg class="ic"><use href="#' + icono + '"/></svg><div><b></b><span></span></div>';
+    el.querySelector('b').textContent = titulo;
+    el.querySelector('span').textContent = texto;
     avisos.appendChild(el);
   });
   if (!grupos.length) avisos.hidden = true;
 
+  // Estado en vivo
   var ex = exc(now);
   var today = slots(now), openSlot = null, nextToday = null;
   today.forEach(function(r){
     if (cur>=r[0] && cur<r[1]) openSlot = r;
     else if (cur<r[0] && !nextToday) nextToday = r;
   });
+  var especial = ex && ex.tipo==='especial' ? ' (horario especial)' : '';
 
-  function proximo(){
-    for (var i=1;i<=60;i++){
-      var d = new Date(now); d.setDate(d.getDate()+i);
-      var sl = slots(d);
-      if (sl.length){
-        var e2 = exc(d), txt = i===1 ? 'mañana' : 'el ' + larga(d);
-        return 'Volvemos a abrir ' + txt + ' a las ' + hh(sl[0][0]) + (e2 && e2.tipo==='alterado' ? ', aunque ese día la atención no está garantizada.' : '.');
-      }
-    }
-    return '';
-  }
   var pill = document.getElementById('pill'), title = document.getElementById('statusTitle'), sub = document.getElementById('statusSub');
   if (ex && ex.tipo==='cerrado'){
     pill.textContent = 'Cerrado hoy';
     title.textContent = 'Hoy la Secretaría permanece cerrada';
-    sub.textContent = 'Consulta el próximo día de apertura más abajo.';
-    var nx = proximo(); if (nx) sub.textContent = nx;
+    var nx = primerDiaAbierto(now);
+    if (nx){
+      var e1 = exc(nx.d);
+      sub.textContent = 'Volvemos a abrir el ' + larga(nx.d) + ' a las ' + hh(nx.sl[0][0]) + (e1 && e1.tipo==='alterado' ? ', aunque ese día la atención no está garantizada.' : '. Puedes escribirnos por correo mientras tanto.');
+    } else sub.textContent = 'Puedes escribirnos por correo.';
   } else if (ex && ex.tipo==='alterado'){
     pill.textContent = 'Atención no garantizada'; pill.classList.add('warn');
     title.textContent = 'Hoy el servicio puede no prestarse con normalidad';
@@ -334,23 +386,21 @@ footer{border-top:1px solid var(--line);padding:.5rem 0 .7rem;color:var(--muted)
   } else if (openSlot){
     pill.textContent = 'Abierto ahora'; pill.classList.add('open');
     title.textContent = 'Atendemos hasta las ' + hh(openSlot[1]);
-    sub.textContent = 'Hoy, ' + DIAS[now.getDay()] + ', de ' + hh(openSlot[0]) + ' a ' + hh(openSlot[1]) + '.';
+    sub.textContent = 'Hoy, ' + DIAS[now.getDay()] + ', de ' + hh(openSlot[0]) + ' a ' + hh(openSlot[1]) + especial + '.';
   } else {
     pill.textContent = 'Cerrado ahora';
     if (nextToday){
       title.textContent = 'Abrimos hoy a las ' + hh(nextToday[0]);
-      sub.textContent = 'Horario de hoy: ' + hh(nextToday[0]) + ' – ' + hh(nextToday[1]) + '.';
+      sub.textContent = 'Horario de hoy: ' + hh(nextToday[0]) + ' – ' + hh(nextToday[1]) + especial + '.';
     } else {
-      for (var i=1;i<=60;i++){
-        var d = new Date(now); d.setDate(d.getDate()+i);
-        var sl = slots(d);
-        if (sl.length){
-          var cuando = i===1 ? 'mañana' : 'el ' + DIAS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
-          title.textContent = 'Abrimos ' + cuando + ' a las ' + hh(sl[0][0]);
-          var e3 = exc(d);
-          sub.textContent = (e3 && e3.tipo==='alterado') ? 'Ese día la atención no está garantizada por convocatoria de huelga. Puedes escribirnos por correo.' : (s==='cerrado' ? 'En agosto la Secretaría permanece cerrada. Puedes escribirnos por correo.' : 'Puedes escribirnos por correo mientras tanto.');
-          break;
-        }
+      var px = primerDiaAbierto(now);
+      if (px){
+        var d = px.d, dif = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - hoy0)/864e5);
+        var cuando = dif===1 ? 'mañana' : 'el ' + DIAS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth()+1);
+        title.textContent = 'Abrimos ' + cuando + ' a las ' + hh(px.sl[0][0]);
+        var e3 = exc(d);
+        sub.textContent = (e3 && e3.tipo==='alterado') ? 'Ese día la atención no está garantizada por convocatoria de huelga. Puedes escribirnos por correo.'
+          : (s==='cerrado' ? 'En agosto la Secretaría permanece cerrada. Puedes escribirnos por correo.' : 'Puedes escribirnos por correo mientras tanto.');
       }
     }
   }
