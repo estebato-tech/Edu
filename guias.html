@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titulaciones susceptibles de convalidación</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238a1c2e'/%3E%3Cpath d='M4 13l12-6 12 6-12 6zM9 16v6c4 3 10 3 14 0v-6M28 13v8' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>body{margin:0;background:#fff}</style>
+</head>
+<body>
+<!-- INICIO del bloque para pegar en la web -->
+<style>
+.convalida{--granate:#8a1c2e;--oscuro:#6d1423;--rosa:#f6e6e9;--tinta:#1b1e27;--gris:#5a6070;--borde:#e2e5ea;--fondo:#f5f6f8;
+  font-family:"Source Sans 3","Source Sans Pro","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.4;color:var(--tinta);max-width:1100px;margin:0 auto;padding:20px}
+.convalida *{box-sizing:border-box}
+.convalida .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.convalida h2 small{display:block;margin-top:2px;font-family:"Source Sans 3","Source Sans Pro","Segoe UI",Arial,sans-serif;font-size:14px;font-weight:400;color:var(--gris)}
+.convalida .tarjeta{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start;background:#fff;border:1px solid var(--borde);border-radius:16px;margin:0;padding:15px 15px 18px;box-shadow:0 8px 20px -8px rgba(27,30,39,.16)}
+.convalida h2{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;font-family:"Bricolage Grotesque","Source Sans 3","Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.2;font-weight:700;color:var(--tinta)}
+.convalida .tarjeta::before{content:none}
+.convalida .ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--rosa)}
+.convalida .ico svg{width:18px;height:18px;fill:none;stroke:var(--granate);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.convalida .vigente{background:#fdf6f7;border-color:#cf98a2;box-shadow:0 8px 20px -8px rgba(138,28,46,.28)}
+.convalida .vigente .ico{background:var(--granate)}
+.convalida .vigente .ico svg{stroke:#fff}
+.convalida .planes{display:flex;align-content:flex-start;flex-wrap:wrap;gap:6px}
+.convalida a{display:inline-flex;align-items:center;min-height:33px;padding:4px 13px;border:1px solid var(--granate);border-radius:999px;background:#fff;color:var(--granate);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none}
+.convalida a.grado{background:var(--granate);color:#fff}
+.convalida a:hover{background:var(--rosa);color:var(--oscuro)}
+.convalida a.grado:hover{background:var(--oscuro);border-color:var(--oscuro);color:#fff}
+.convalida a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.convalida .nota{display:flex;grid-row:span 2;align-items:center;gap:10px;margin:0;padding:15px;border-radius:16px;background:var(--fondo);color:var(--gris);font-size:14px}
+.convalida .nota svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:760px){
+  .convalida .rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .convalida{padding:16px}
+  .convalida .rejilla{grid-template-columns:minmax(0,1fr)}
+  .convalida a{min-height:40px}
+}
+</style>
+<div class="convalida">
+  <ul class="rejilla">
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg></span><span>Filosofía y CC. de la Educación <small>(Secc. CC. de la Educación)</small></span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/pedagogia-plan-76-2022" aria-label="Filosofía y CC. de la Educación (Secc. CC. de la Educación) (Plan 76)">Plan 76</a>
+          </div>
+    </li>
+    <li class="tarjeta vigente">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></span><span>Pedagogía</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/pedagogia-plan-93-2022" aria-label="Pedagogía (Plan 93)">Plan 93</a>
+            <a href="https://educacion.ucm.es/pedagogia-plan-2000-2022" aria-label="Pedagogía (Plan 2000)">Plan 2000</a>
+            <a class="grado" href="https://educacion.ucm.es/pedagogia-grado-2009-2022" aria-label="Pedagogía (Grado 2009)">Grado 2009</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><span>Psicopedagogía</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/psicopedagogia-plan-95-2022" aria-label="Psicopedagogía (Plan 95)">Plan 95</a>
+            <a href="https://educacion.ucm.es/psicopedagogia-plan-2001-2022" aria-label="Psicopedagogía (Plan 2001)">Plan 2001</a>
+          </div>
+    </li>
+    <li class="tarjeta vigente">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg></span><span>Educación Social</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/educacion-social-plan-92-2022" aria-label="Educación Social (Plan 92)">Plan 92</a>
+            <a href="https://educacion.ucm.es/educacion-social-plan-96-2022" aria-label="Educación Social (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/educacion-social-plan-2000-2022" aria-label="Educación Social (Plan 2000)">Plan 2000</a>
+            <a class="grado" href="https://educacion.ucm.es/educacion-social-grado-2009-2022" aria-label="Educación Social (Grado 2009)">Grado 2009</a>
+          </div>
+    </li>
+    <li class="tarjeta vigente">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8z"/></svg></span><span>Magisterio en Educación Infantil</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-infantil-plan-92-2022" aria-label="Magisterio en Educación Infantil (Plan 92)">Plan 92</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-infantil-plan-96-2022" aria-label="Magisterio en Educación Infantil (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-infantilplan-2003-2022" aria-label="Magisterio en Educación Infantil (Plan 2003)">Plan 2003</a>
+            <a class="grado" href="https://educacion.ucm.es/maestro-en-educacion-infantil-grado-2009-2022" aria-label="Maestro en Educación Infantil (Grado 2009)">Grado 2009</a>
+          </div>
+    </li>
+    <li class="tarjeta vigente">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg></span><span>Magisterio en Educación Primaria</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-primaria-plan-92-2022" aria-label="Magisterio en Educación Primaria (Plan 92)">Plan 92</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-primaria-plan-96-2022" aria-label="Magisterio en Educación Primaria (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-primaria-plan-2003-2022" aria-label="Magisterio en Educación Primaria (Plan 2003)">Plan 2003</a>
+            <a class="grado" href="https://educacion.ucm.es/maestro-en-educacion-primaria-grado-2009-2022" aria-label="Maestro en Educación Primaria (Grado 2009)">Grado 2009</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.500 5.500c4 4 4 9 0 13M18.500 5.500c-4 4-4 9 0 13"/></svg></span><span>Magisterio en Educación Física</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-fisica-plan-92-2022" aria-label="Magisterio en Educación Física (Plan 92)">Plan 92</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-fisica-plan-96-2022" aria-label="Magisterio en Educación Física (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-fisica-plan-2003-2022" aria-label="Magisterio en Educación Física (Plan 2003)">Plan 2003</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path d="M9 18V6l11-2v12"/></svg></span><span>Magisterio en Educación Musical</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-musical-plan-92-2022" aria-label="Magisterio en Educación Musical (Plan 92)">Plan 92</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-musical-plan-96-2022" aria-label="Magisterio en Educación Musical (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-musical-plan-2003-2022" aria-label="Magisterio en Educación Musical (Plan 2003)">Plan 2003</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0112 7a4.500 4.500 0 018.500 2c0 6-8.500 11-8.500 11z"/></svg></span><span>Magisterio en Educación Especial</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-especial-plan-94-2022" aria-label="Magisterio en Educación Especial (Plan 94)">Plan 94</a>
+            <a href="https://educacion.ucm.es/magisterio-en-educacion-especial-plan-2003-2022" aria-label="Magisterio en Educación Especial (Plan 2003)">Plan 2003</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a5 5 0 0110 0c0 4-4 4.500-4 8a3 3 0 01-5.500 1.500"/><path d="M10 9.500a2 2 0 114 0c0 1.500-2 1.700-2 3.500"/></svg></span><span>Magisterio en Audición y Lenguaje</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-audicion-y-lenguaje-plan-94-2022" aria-label="Magisterio en Audición y Lenguaje (Plan 94)">Plan 94</a>
+            <a href="https://educacion.ucm.es/magisterio-en-audicion-en-lenguaje-plan-2003-2022" aria-label="Magisterio en Audición y Lenguaje (Plan 2003)">Plan 2003</a>
+          </div>
+    </li>
+    <li class="tarjeta">
+      <h2><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span><span>Magisterio en Lengua Extranjera</span></h2>
+      <div class="planes">
+            <a href="https://educacion.ucm.es/magisterio-en-lengua-extranjera-plan-96" aria-label="Magisterio en Lengua Extranjera (Plan 96)">Plan 96</a>
+            <a href="https://educacion.ucm.es/magisterio-en-lengua-extranjera-plan-2003" aria-label="Magisterio en Lengua Extranjera (Plan 2003)">Plan 2003</a>
+          </div>
+    </li>
+    <li class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.01"/></svg><span>Elige el plan con el que estudiaste la titulación para consultar los programas de sus asignaturas. En granate, los planes vigentes.</span></li>
+  </ul>
+</div>
+<!-- FIN del bloque -->
+</body>
+</html>
