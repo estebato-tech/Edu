@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Certificados · Facultad de Educación UCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a1c2e'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--soft:#f5f6f8;--surface:#fff;--ink:#1b1e27;--muted:#5b6170;--line:#e2e5ea;--brand:#8a1c2e;--brand-soft:#f6e6e9;--radius:14px;color-scheme:light}
+:root{--bg:#fff;--soft:#f5f6f8;--surface:#fff;--ink:#1b1e27;--muted:#5b6170;--line:#e2e5ea;--brand:#8a1c2e;--brand-soft:#f6e6e9;--radius:15px;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html{background:#fff}
+html{background:#fff;font-size:110%}
 body{font-family:"Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:.79rem}
 a{color:var(--brand);text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:9px}
 h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1080px;margin:0 auto;padding:.94rem}
+.wrap{max-width:1188px;margin:0 auto;padding:.94rem}
 .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
 main{display:grid;gap:.75rem;grid-template-columns:repeat(12,1fr)}
 .col{display:grid;gap:.75rem;align-content:start;grid-column:span 12}
@@ -67,6 +68,11 @@ main{display:grid;gap:.75rem;grid-template-columns:repeat(12,1fr)}
 .steps b+p,.steps b+.list{margin-top:.15rem}
 .pay{margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--line);display:flex;gap:.6rem;align-items:flex-start;color:var(--muted)}
 .pay .ic{color:var(--brand);margin-top:.15rem}
+/* Tarjeta destacada */
+.c-a{background:var(--brand-soft);border:2px solid var(--brand);box-shadow:0 2px 4px rgba(138,28,46,.1),0 16px 30px -16px rgba(138,28,46,.55)}
+.c-a .ico{background:var(--brand);color:#fff}
+.c-a .tx{color:var(--ink)}
+.card.c-a h2 small{display:table;margin-top:.3rem;padding:.12rem .6rem;border-radius:999px;background:var(--brand);color:#fff;font-weight:600}
 </style>
 </head>
 <body>
@@ -81,7 +87,8 @@ main{display:grid;gap:.75rem;grid-template-columns:repeat(12,1fr)}
     </section>
     <section class="card c-b">
       <h2><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><div>Casos excepcionales<small>Si no puedes obtenerlo en la Sede Electrónica</small></div></h2>
-      <ul class="list"><li>Dobles Grados.</li><li>Doctorado.</li><li>Otros casos.</li></ul>
+      <p class="tx">Puedes pedir el certificado por correo electrónico en estos casos:</p>
+      <ul class="list"><li>Doble Grado no finalizado.</li><li>Doctorado.</li><li>Otros casos o fallos al obtenerlo por la Sede Electrónica.</li></ul>
       <div class="acts"><a class="btn" href="mailto:secretariaedu@ucm.es"><svg class="ic"><use href="#i-mail"/></svg>Escribir a secretariaedu@ucm.es</a></div>
     </section>
   </main>
